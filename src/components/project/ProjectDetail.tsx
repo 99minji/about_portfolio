@@ -51,7 +51,7 @@ export function ProjectDetail({ project }: { project: Project }) {
 
       {project.company ? (
         <p className="project-disclosure shell">
-          © IQOOCCA Inc. · 화면은 공개 서비스 또는 익명화된 재현 화면입니다.
+          © IQOOCCA Inc. · 이미지는 기능 소개를 위한 시각 자료이며 실제 운영 화면과 다를 수 있습니다.
         </p>
       ) : null}
 

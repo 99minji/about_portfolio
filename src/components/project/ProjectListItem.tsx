@@ -4,37 +4,14 @@ import Link from "next/link";
 import type { Project } from "@/types/portfolio";
 
 export function ProjectListItem({ project }: { project: Project }) {
+  const category = project.tech.includes("React Native") ? "Applications" : "Web development";
   return (
-    <article className="project-row">
-      <div className="project-copy">
-        <span className="project-number">{project.number}</span>
+    <article className="project-card">
+      <Link href={`/projects/${project.slug}`} aria-label={`${project.title} 프로젝트 보기`}>
+        <div className="project-card-image"><Image src={project.image.src} alt={project.image.alt} width={600} height={440} sizes="(max-width: 579px) 90vw, (max-width: 899px) 45vw, 280px" /><span className="project-open" aria-hidden="true">↗</span></div>
         <h3>{project.title}</h3>
-        <p className="project-description">{project.description}</p>
-        <p className="project-role">{project.role}</p>
-        <ul className="tech-list" aria-label={`${project.title} 기술 스택`}>
-          {project.tech.map((tech) => (
-            <li key={tech}>{tech}</li>
-          ))}
-        </ul>
-        <Link className="project-link" href={`/projects/${project.slug}`}>
-          View Project <span aria-hidden="true">→</span>
-        </Link>
-      </div>
-      <Link
-        className={`project-visual project-visual--${project.accent}${project.company ? " project-visual--company" : ""}`}
-        href={`/projects/${project.slug}`}
-        tabIndex={-1}
-        aria-hidden="true"
-      >
-        {project.company ? (
-          <div className="project-visual-brand">
-            <span>IQOOCCA · COMPANY PROJECT</span>
-            <strong>{project.visualLabel}</strong>
-          </div>
-        ) : null}
-        <div className="project-visual-media">
-          <Image src={project.image.src} alt="" width={1120} height={760} sizes="(max-width: 800px) 100vw, 58vw" />
-        </div>
+        <p>{category}</p>
+        <span className="project-card-context">{project.company ? `${project.company} · 공동 개발` : project.slug === "pawmi" ? "개인 개발 · MVP" : "공모전 · 팀 프로젝트"}</span>
       </Link>
     </article>
   );

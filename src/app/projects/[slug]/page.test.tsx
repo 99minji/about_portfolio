@@ -71,7 +71,7 @@ describe("project detail route", () => {
       "target",
       "_blank",
     );
-    expect(screen.getByText(/공개 서비스 또는 익명화된 재현 화면/)).toBeInTheDocument();
+    expect(screen.getByText(/기능 소개를 위한 시각 자료/)).toBeInTheDocument();
   });
 
   it("no longer serves the split IQOOCCA route", async () => {

@@ -77,8 +77,8 @@ export const projects: Project[] = [
       }
     ],
     image: {
-      src: "/images/projects/iqoocca-community.png",
-      alt: "학부모 커뮤니티의 게시글과 동네 인증 흐름을 표현한 에디토리얼 이미지"
+      src: "/images/projects/iqoocca-community.svg",
+      alt: "커뮤니티 프로젝트의 게시글·동네 인증·신고·제재 기능을 소개하는 표지"
     },
     visualLabel: "COMMUNITY · 공동 개발",
     externalLinks: iqooccaExternalLinks,
@@ -240,8 +240,8 @@ export const projects: Project[] = [
       }
     ],
     image: {
-      src: "/images/projects/iqoocca-backoffice.png",
-      alt: "레거시 관리자 웹을 새 스택으로 이관하는 과정을 표현한 에디토리얼 이미지"
+      src: "/images/projects/iqoocca-backoffice.svg",
+      alt: "관리자 웹 이관과 공통 UI 구현을 소개하는 백오피스 V2 프로젝트 표지"
     },
     visualLabel: "BACKOFFICE MIGRATION · 공통 UI",
     externalLinks: iqooccaExternalLinks,
