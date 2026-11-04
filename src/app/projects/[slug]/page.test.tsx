@@ -15,6 +15,7 @@ describe("project detail route", () => {
       { slug: "iqoocca-community" },
       { slug: "sebasa" },
       { slug: "iqoocca-backoffice" },
+      { slug: "pawmi" },
       { slug: "reungreung" },
     ]);
   });
@@ -27,38 +28,37 @@ describe("project detail route", () => {
     expect(screen.getAllByText("Solution").length).toBeGreaterThanOrEqual(2);
   });
 
-  it("renders the merged Sebasa outcomes and links to reungreung next", async () => {
+  it("renders Sebasa release status and links to backoffice next", async () => {
     render(await ProjectPage({ params: Promise.resolve({ slug: "sebasa" }) }));
 
-    expect(screen.getAllByText("In Progress")).toHaveLength(1);
-    expect(screen.getByText("53")).toBeInTheDocument();
-    expect(screen.getAllByText("Result")).toHaveLength(6);
+    expect(screen.queryByRole("heading", { name: "Key Outcomes" })).not.toBeInTheDocument();
+    expect(screen.getAllByText("Result")).toHaveLength(3);
     expect(screen.getByRole("link", { name: /다음 프로젝트/ })).toHaveAttribute(
       "href",
       "/projects/iqoocca-backoffice",
     );
-    expect(screen.getByText("출시 준비 단계")).toBeInTheDocument();
-    expect(screen.getByText("Claude Code · 명세 기반 구현 · 단위 테스트 및 실기기 검증")).toBeInTheDocument();
+    expect(screen.getByText("배포 보류")).toBeInTheDocument();
+    expect(screen.getByText("Claude Code 구현 보조 · 주요 로직 검토 · 조건별 실기기 테스트")).toBeInTheDocument();
   });
 
-  it("renders the backoffice migration without in-progress markers", async () => {
+  it("renders the ongoing backoffice migration and next personal project", async () => {
     render(await ProjectPage({ params: Promise.resolve({ slug: "iqoocca-backoffice" }) }));
 
     expect(screen.getByRole("heading", { name: "백오피스 V2 이관" })).toBeInTheDocument();
     expect(screen.queryByText("In Progress")).not.toBeInTheDocument();
-    expect(screen.getByText("16 → 19")).toBeInTheDocument();
+    expect(screen.getByText("이관 개발 중")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /다음 프로젝트/ })).toHaveAttribute(
       "href",
-      "/projects/reungreung",
+      "/projects/pawmi",
     );
   });
 
-  it("renders the community project outcomes", async () => {
+  it("renders community contributions without unverified metric badges", async () => {
     render(await ProjectPage({ params: Promise.resolve({ slug: "iqoocca-community" }) }));
 
     expect(screen.getByRole("heading", { name: "커뮤니티" })).toBeInTheDocument();
-    expect(screen.getByText("304")).toBeInTheDocument();
-    expect(screen.getAllByText("Result")).toHaveLength(4);
+    expect(screen.queryByRole("heading", { name: "Key Outcomes" })).not.toBeInTheDocument();
+    expect(screen.getAllByText("Result")).toHaveLength(3);
     expect(screen.getByRole("link", { name: /다음 프로젝트/ })).toHaveAttribute(
       "href",
       "/projects/sebasa",
@@ -89,7 +89,7 @@ describe("project detail route", () => {
   it("renders reungreung results and app screens", async () => {
     render(await ProjectPage({ params: Promise.resolve({ slug: "reungreung" }) }));
 
-    expect(screen.getAllByText("Result")).toHaveLength(6);
+    expect(screen.getAllByText("Result")).toHaveLength(4);
     expect(screen.getByRole("heading", { name: "App Screens" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "날씨 기반 장소 탐색" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "여행 동선 확인" })).toBeInTheDocument();

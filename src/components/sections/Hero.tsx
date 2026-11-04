@@ -5,11 +5,11 @@ export function Hero() {
     <section className="hero shell" aria-labelledby="hero-title">
       <div className="hero-copy">
         <h1 id="hero-title">
-          사용자가 마주하는 화면부터
+          화면과 기능별 조건을 살피고
           <br />
-          서비스가 동작하는 흐름까지
+          반복되는 UI를 함께 쓰도록
           <br />
-          고민하며 개발합니다.
+          만드는 개발자입니다.
         </h1>
         <p className="hero-intro">
           Frontend Developer

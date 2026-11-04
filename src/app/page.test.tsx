@@ -11,7 +11,7 @@ describe("Home", () => {
     expect(screen.getByRole("link", { name: "Work" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Experience" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "About" })).toBeInTheDocument();
-    expect(screen.getByText(/사용자가 마주하는 화면부터/)).toBeInTheDocument();
+    expect(screen.getByText(/화면과 기능별 조건을 살피고/)).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Selected Work" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Experience" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "About" })).toBeInTheDocument();
@@ -21,16 +21,17 @@ describe("Home", () => {
     expect(container.querySelector("#contact")).toBeInTheDocument();
   });
 
-  it("groups the four projects by company and competition work", () => {
+  it("groups the five projects by company and independent work", () => {
     render(<Home />);
     const links = screen.getAllByRole("link", { name: /View Project/ });
-    expect(links).toHaveLength(4);
+    expect(links).toHaveLength(5);
     expect(links[0]).toHaveAttribute("href", "/projects/iqoocca-community");
     expect(links[1]).toHaveAttribute("href", "/projects/sebasa");
     expect(links[2]).toHaveAttribute("href", "/projects/iqoocca-backoffice");
-    expect(links[3]).toHaveAttribute("href", "/projects/reungreung");
+    expect(links[3]).toHaveAttribute("href", "/projects/pawmi");
+    expect(links[4]).toHaveAttribute("href", "/projects/reungreung");
     expect(screen.getByRole("heading", { name: "아이쿠카 · Frontend Developer" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Competition Project" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Personal & Team Projects" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "세바사 - 세상을 바꾸는 사장님" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "릉릉" })).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "IQOOCCA Art Gallery" })).not.toBeInTheDocument();
@@ -73,10 +74,10 @@ describe("Home", () => {
     );
   });
 
-  it("presents AI-assisted development as a verified engineering skill", () => {
+  it("describes the scope of AI assistance and direct verification", () => {
     render(<Home />);
 
     expect(screen.getByRole("heading", { name: "AI-assisted Development" })).toBeInTheDocument();
-    expect(screen.getByText(/Claude Code · 명세 기반 구현 · 테스트 작성 · 코드 검증 · 배포 검증/)).toBeInTheDocument();
+    expect(screen.getByText(/Claude Code · 구현 보조 · 주요 로직 검토 · 조건별 실기기 테스트/)).toBeInTheDocument();
   });
 });

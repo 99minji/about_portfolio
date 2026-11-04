@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="980" viewBox="0 0 1600 980" role="img" aria-labelledby="title desc">
+  <title id="title">포우미 MVP 기능 구성도</title>
+  <desc id="desc">건강 기록, 관리 일정, 자연어 입력을 연결한 개인 앱의 기능 구성도이며 실제 앱 화면이 아닙니다.</desc>
+  <rect width="1600" height="980" fill="#eee9df"/>
+  <circle cx="1300" cy="170" r="310" fill="#e2dfcf"/>
+  <circle cx="150" cy="920" r="330" fill="#e5d9cc"/>
+  <g font-family="Arial, sans-serif" fill="#323d33">
+    <text x="120" y="170" font-size="22" letter-spacing="5">PERSONAL PROJECT · MVP</text>
+    <text x="114" y="315" font-size="126" font-weight="600" letter-spacing="-6">pawmi</text>
+    <text x="122" y="385" font-size="27">반려동물의 기록과 일정을 한곳에</text>
+    <path d="M350 620H1250" stroke="#b0b39d" stroke-width="3"/>
+    <g fill="#faf8f3" stroke="#d6d1c5" stroke-width="2">
+      <rect x="120" y="500" width="420" height="250" rx="24"/>
+      <rect x="590" y="500" width="420" height="250" rx="24"/>
+      <rect x="1060" y="500" width="420" height="250" rx="24"/>
+    </g>
+    <g font-size="20" letter-spacing="2" fill="#6e7968">
+      <text x="156" y="552">01 / RECORD</text>
+      <text x="626" y="552">02 / SCHEDULE</text>
+      <text x="1096" y="552">03 / NATURAL LANGUAGE</text>
+    </g>
+    <g font-size="35" font-weight="600">
+      <text x="156" y="625">건강 기록</text>
+      <text x="626" y="625">관리 일정</text>
+      <text x="1096" y="625">자연어 입력</text>
+    </g>
+    <g font-size="23" fill="#677060">
+      <text x="156" y="688">체중 · 증상 · 투약 등</text>
+      <text x="626" y="688">반복 일정 · 로컬 알림</text>
+      <text x="1096" y="688">일정 분석 연동</text>
+    </g>
+    <text x="122" y="870" font-size="21" fill="#6e7968">MVP 기능 구성도 · 실제 앱 화면이 아닙니다.</text>
+  </g>
+</svg>

@@ -17,7 +17,7 @@ function ProjectGroup({ title, projects }: { title: string; projects: Project[] 
           {projects[0].category === "company" ? (
             <span>회사에서 수행한 프로젝트</span>
           ) : (
-            <span>기획부터 구현까지 A-Z를 직접 경험한 프로젝트</span>
+            <span>개인 개발과 공모전 팀 프로젝트</span>
           )}
         </div>
       </Reveal>
@@ -43,7 +43,7 @@ export function SelectedWork() {
       </Reveal>
       <div className="project-groups">
         <ProjectGroup title="아이쿠카 · Frontend Developer" projects={companyProjects} />
-        <ProjectGroup title="Competition Project" projects={independentProjects} />
+        <ProjectGroup title="Personal & Team Projects" projects={independentProjects} />
       </div>
     </section>
   );

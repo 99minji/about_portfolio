@@ -3,13 +3,14 @@ import { describe, expect, it } from "vitest";
 import { getNextProject, getProjectBySlug, projects } from "./projects";
 
 describe("projects", () => {
-  it("contains the four projects in portfolio sequence", () => {
-    expect(projects).toHaveLength(4);
+  it("contains the five projects in portfolio sequence", () => {
+    expect(projects).toHaveLength(5);
     expect(projects.map(({ number, slug }) => ({ number, slug }))).toEqual([
       { number: "01", slug: "iqoocca-community" },
       { number: "02", slug: "sebasa" },
       { number: "03", slug: "iqoocca-backoffice" },
-      { number: "04", slug: "reungreung" },
+      { number: "04", slug: "pawmi" },
+      { number: "05", slug: "reungreung" },
     ]);
   });
 
@@ -27,18 +28,10 @@ describe("projects", () => {
     expect(getProjectBySlug("not-a-project")).toBeUndefined();
   });
 
-  it("contains every verified reungreung contribution and app screen", () => {
+  it("keeps the reungreung case studies and existing app screens", () => {
     const reungreung = getProjectBySlug("reungreung");
 
-    expect(reungreung?.caseStudies).toHaveLength(6);
-    expect(reungreung?.caseStudies.map(({ title }) => title)).toEqual([
-      "앱 진입 가드와 온보딩 상태 설계",
-      "날씨 기반 실내·실외 추천 정렬",
-      "위치기반 API의 57% 누락 규명",
-      "공공 API 정상 응답 오판정 수정",
-      "상세 화면의 잘못된 빈 상태 제거",
-      "특정 언어에서 발생한 네이티브 크래시 해결",
-    ]);
+    expect(reungreung?.caseStudies).toHaveLength(4);
     expect(reungreung?.caseStudies.every(({ result }) => Boolean(result))).toBe(true);
     expect(reungreung?.screenshots?.map(({ src, title }) => ({ src, title }))).toEqual([
       { src: "/images/screens/onestore_guide_01.png", title: "날씨 기반 장소 탐색" },
@@ -54,14 +47,8 @@ describe("projects", () => {
 
     expect(sebasa?.company).toBe("아이쿠카");
     expect(sebasa?.category).toBe("company");
-    expect(sebasa?.caseStudies).toHaveLength(6);
-    expect(sebasa?.caseStudies.filter(({ status }) => status === "in-progress")).toHaveLength(1);
-    expect(sebasa?.metrics).toEqual([
-      { value: "53", label: "기능 관련 커밋" },
-      { value: "17", label: "구현 페이지" },
-      { value: "18", label: "구현 컴포넌트" },
-      { value: "14", label: "후원 관문 단위 테스트" },
-    ]);
+    expect(sebasa?.caseStudies).toHaveLength(3);
+    expect(sebasa?.metrics).toBeUndefined();
 
     expect(getProjectBySlug("iqoocca-art-gallery")).toBeUndefined();
     expect(getProjectBySlug("sebasa-grandparent")).toBeUndefined();
@@ -71,33 +58,26 @@ describe("projects", () => {
   it("frames the merged project as an extension of the existing app, not a new one", () => {
     const sebasa = getProjectBySlug("sebasa");
 
-    expect(sebasa?.overview).toContain("운영 앱에 붙이는 방향");
-    expect(sebasa?.caseStudies[0].title).toBe("운영 앱에 세 번째 역할 확장");
+    expect(sebasa?.overview).toContain("기존 앱에 조부모 역할을 추가");
+    expect(sebasa?.caseStudies[0].title).toBe("리뷰에서 발견한 후원 단계 누락");
     expect(JSON.stringify(sebasa)).not.toContain("신규 모바일 앱");
   });
 
-  it("presents the backoffice migration as finished work", () => {
+  it("shows the backoffice migration as ongoing without unverified metric badges", () => {
     const backoffice = getProjectBySlug("iqoocca-backoffice");
-
     expect(backoffice?.company).toBe("아이쿠카");
     expect(backoffice?.category).toBe("company");
-    expect(backoffice?.period).toBe("2026");
-    expect(backoffice?.caseStudies).toHaveLength(6);
-    expect(backoffice?.caseStudies.every(({ status }) => status === undefined)).toBe(true);
-    expect(backoffice?.metrics).toEqual([
-      { value: "14", label: "구현 화면" },
-      { value: "21", label: "공통 UI 컴포넌트" },
-      { value: "16 → 19", label: "React 메이저 버전" },
-      { value: "57", label: "이관 관련 커밋" },
-    ]);
-    expect(JSON.stringify(backoffice)).not.toContain("진행 중");
+    expect(backoffice?.period).toBe("2026.06 — 진행 중");
+    expect(backoffice?.releaseStatus).toBe("이관 개발 중");
+    expect(backoffice?.metrics).toBeUndefined();
   });
 
   it("finds the next project from the data order and wraps around", () => {
     expect(getNextProject(projects[0]).slug).toBe("sebasa");
     expect(getNextProject(projects[1]).slug).toBe("iqoocca-backoffice");
-    expect(getNextProject(projects[2]).slug).toBe("reungreung");
-    expect(getNextProject(projects[3]).slug).toBe("iqoocca-community");
+    expect(getNextProject(projects[2]).slug).toBe("pawmi");
+    expect(getNextProject(projects[3]).slug).toBe("reungreung");
+    expect(getNextProject(projects[4]).slug).toBe("iqoocca-community");
   });
 
   it("documents the community build as its own 아이쿠카 project", () => {
@@ -105,14 +85,9 @@ describe("projects", () => {
 
     expect(community?.company).toBe("아이쿠카");
     expect(community?.category).toBe("company");
-    expect(community?.caseStudies).toHaveLength(4);
+    expect(community?.caseStudies).toHaveLength(3);
     expect(community?.caseStudies.every(({ result }) => Boolean(result))).toBe(true);
-    expect(community?.metrics).toEqual([
-      { value: "304", label: "커뮤니티 관련 커밋" },
-      { value: "35", label: "구현 페이지" },
-      { value: "48", label: "구현 컴포넌트" },
-      { value: "12", label: "개월 지속 개발" },
-    ]);
+    expect(community?.metrics).toBeUndefined();
   });
 
   it("connects every 아이쿠카 project to the public company and App Store pages", () => {
@@ -133,20 +108,20 @@ describe("projects", () => {
     expect(getProjectBySlug("reungreung")?.externalLinks).toBeUndefined();
   });
 
-  it("records verified Claude Code workflows and release states without claiming direct LLM integration", () => {
+  it("distinguishes release states and AI implementation assistance", () => {
     const sebasa = getProjectBySlug("sebasa");
     const backoffice = getProjectBySlug("iqoocca-backoffice");
     const reungreung = getProjectBySlug("reungreung");
 
     expect(sebasa?.aiWorkflow).toContain("Claude Code");
-    expect(sebasa?.releaseStatus).toBe("출시 준비 단계");
-    expect(sebasa?.caseStudies[3].solution).toContain("백엔드가 제공한 AI 생성 API");
+    expect(sebasa?.releaseStatus).toBe("배포 보류");
     expect(backoffice?.aiWorkflow).toContain("Claude Code");
-    expect(backoffice?.releaseStatus).toBe("이관 개발 완료 · 운영 배포 전");
+    expect(backoffice?.releaseStatus).toBe("이관 개발 중");
     expect(reungreung?.aiWorkflow).toContain("Claude Code");
-    expect(reungreung?.releaseStatus).toBe("앱 출시 완료");
+    expect(reungreung?.releaseStatus).toBe("출시 여부 미확인");
 
-    expect(JSON.stringify([sebasa, backoffice, reungreung])).not.toContain("LLM API 직접");
+    expect(getProjectBySlug("pawmi")?.releaseStatus).toContain("출시 보류");
+    expect(getProjectBySlug("pawmi")?.category).toBe("independent");
   });
 
   it("does not contain fabricated or forbidden project content", () => {
