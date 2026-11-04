@@ -30,7 +30,7 @@ export function ProblemSolution({ caseStudy, index }: { caseStudy: ProjectCaseSt
         {caseStudy.flow.map((step, stepIndex) => (
           <div key={step}>
             <span>{step}</span>
-            {stepIndex < caseStudy.flow.length - 1 ? <b aria-hidden="true">↓</b> : null}
+            {stepIndex < caseStudy.flow.length - 1 ? <b aria-hidden="true">→</b> : null}
           </div>
         ))}
       </div>
