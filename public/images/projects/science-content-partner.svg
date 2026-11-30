@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760" role="img" aria-labelledby="title desc">
+ <title id="title">과학 콘텐츠 파트너 연동 프로젝트 표지</title><desc id="desc">외부 파트너 과학 기사·퀴즈 WebView 연동을 소개하는 시각 자료이며 실제 운영 화면은 아닙니다.</desc>
+ <rect width="1120" height="760" fill="#e8efec"/>
+ <circle cx="1000" cy="45" r="270" fill="#24443b" opacity=".055"/>
+ <circle cx="110" cy="795" r="285" fill="#24443b" opacity=".04"/>
+ <g fill="#24443b" font-family="Arial, sans-serif">
+ <text x="90" y="130" font-size="23" letter-spacing="5">IQOOCCA</text>
+ <rect x="90" y="230" width="70" height="6" rx="3" fill="#24443b"/>
+ <text x="84" y="365" font-size="82" font-weight="600" letter-spacing="-4">partner webview</text>
+ <text x="90" y="440" font-size="32">과학 콘텐츠 파트너 연동</text>
+ <text x="90" y="505" font-size="23" opacity=".7">1회용 토큰 로그인 · 스크롤 연동 · 앱 상태 전달</text>
+ <path d="M90 615H1030" stroke="#24443b" opacity=".18"/>
+ <text x="90" y="662" font-size="18" letter-spacing="2">FRONTEND DEVELOPMENT</text>
+ <text x="955" y="662" font-size="30">↗</text>
+ </g></svg>

@@ -15,6 +15,7 @@ describe("project detail route", () => {
       { slug: "iqoocca-community" },
       { slug: "sebasa" },
       { slug: "iqoocca-backoffice" },
+      { slug: "science-content-partner" },
       { slug: "pawmi" },
       { slug: "reungreung" },
     ]);
@@ -41,7 +42,7 @@ describe("project detail route", () => {
     expect(screen.getByText("Claude Code 구현 보조 · 주요 로직 검토 · 조건별 실기기 테스트")).toBeInTheDocument();
   });
 
-  it("renders the ongoing backoffice migration and next personal project", async () => {
+  it("renders the ongoing backoffice migration and next partner project", async () => {
     render(await ProjectPage({ params: Promise.resolve({ slug: "iqoocca-backoffice" }) }));
 
     expect(screen.getByRole("heading", { name: "백오피스 V2 이관" })).toBeInTheDocument();
@@ -49,7 +50,7 @@ describe("project detail route", () => {
     expect(screen.getByText("이관 개발 중")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /다음 프로젝트/ })).toHaveAttribute(
       "href",
-      "/projects/pawmi",
+      "/projects/science-content-partner",
     );
   });
 

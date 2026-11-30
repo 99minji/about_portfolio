@@ -16,14 +16,14 @@ describe("Home", () => {
     expect(screen.queryByRole("heading", { name: "Portfolio" })).not.toBeInTheDocument();
   });
 
-  it("shows five company and independent project links in Portfolio", () => {
+  it("shows six company and independent project links in Portfolio", () => {
     render(<Home />);
     fireEvent.click(screen.getByRole("tab", { name: "Portfolio" }));
     const panel = screen.getByRole("tabpanel", { name: "Portfolio" });
     const links = within(panel).getAllByRole("link", { name: /프로젝트 보기/ });
-    expect(links).toHaveLength(5);
+    expect(links).toHaveLength(6);
     expect(links.map((link) => link.getAttribute("href"))).toEqual([
-      "/projects/iqoocca-community", "/projects/sebasa", "/projects/iqoocca-backoffice", "/projects/pawmi", "/projects/reungreung",
+      "/projects/iqoocca-community", "/projects/sebasa", "/projects/iqoocca-backoffice", "/projects/science-content-partner", "/projects/pawmi", "/projects/reungreung",
     ]);
     expect(within(panel).getByRole("heading", { name: "포우미" })).toBeInTheDocument();
   });

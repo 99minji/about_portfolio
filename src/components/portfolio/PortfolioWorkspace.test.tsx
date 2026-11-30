@@ -40,14 +40,14 @@ describe("portfolio workspace", () => {
     renderWorkspace();
     fireEvent.click(screen.getByRole("tab", { name: "Portfolio" }));
     const panel = screen.getByRole("tabpanel", { name: "Portfolio" });
-    expect(within(panel).getAllByRole("link", { name: /프로젝트 보기/ })).toHaveLength(5);
+    expect(within(panel).getAllByRole("link", { name: /프로젝트 보기/ })).toHaveLength(6);
     fireEvent.click(within(panel).getByRole("button", { name: "Web development" }));
     expect(within(panel).getAllByRole("link", { name: /프로젝트 보기/ })).toHaveLength(1);
     expect(within(panel).getByRole("link", { name: /백오피스 V2 이관/ })).toHaveAttribute("href", "/projects/iqoocca-backoffice");
     fireEvent.click(within(panel).getByRole("button", { name: "Applications" }));
-    expect(within(panel).getAllByRole("link", { name: /프로젝트 보기/ })).toHaveLength(4);
-    fireEvent.click(within(panel).getByRole("button", { name: /^All$/ }));
     expect(within(panel).getAllByRole("link", { name: /프로젝트 보기/ })).toHaveLength(5);
+    fireEvent.click(within(panel).getByRole("button", { name: /^All$/ }));
+    expect(within(panel).getAllByRole("link", { name: /프로젝트 보기/ })).toHaveLength(6);
   });
 
   it("opens the profile contacts using the small-screen disclosure", () => {

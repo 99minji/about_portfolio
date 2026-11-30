@@ -6,7 +6,7 @@ export const experiences: Experience[] = [
     period: "2025 — Present",
     role: "Frontend Developer",
     description:
-      "React Native 앱의 커뮤니티·조부모 역할 확장과 관리자 웹 유지보수·이관에 참여하고 있습니다.",
+      "React Native 앱의 커뮤니티·조부모 역할 확장·외부 파트너 콘텐츠 연동과 관리자 웹 유지보수·이관에 참여하고 있습니다.",
     responsibilities: [
       "커뮤니티 공동 개발: 게시글 화면·API 연동과 동네 인증 복귀·신고·제재 가드 구현",
       "조부모 역할 확장: 작품 감상·후원 관련 기능 구현, 현재 배포 보류",
@@ -14,12 +14,14 @@ export const experiences: Experience[] = [
       "결제 WebView 복귀와 AI 생성 상태에 따른 폴링·조회 시간 제한 구현",
       "기존 관리자 웹의 개인정보 다운로드 승인 컴포넌트·목록 쿼리 상태 훅 구현",
       "관리자 웹 이관: 공통 DataTable·폼·필터와 담당 도메인 구현, 현재 개발 중",
+      "외부 파트너 과학 콘텐츠 연동: 1회용 토큰 로그인·WebView 스크롤 연동·앱 상태 전달 구현, 현재 개발 중",
       "Claude Code 활용 구현과 주요 로직 검토·조건별 실기기 테스트",
     ],
     projects: [
       { title: "커뮤니티", href: "/projects/iqoocca-community" },
       { title: "세바사 - 세상을 바꾸는 사장님", href: "/projects/sebasa" },
       { title: "백오피스 V2 이관", href: "/projects/iqoocca-backoffice" },
+      { title: "과학 콘텐츠 파트너 연동", href: "/projects/science-content-partner" },
     ],
   },
   {

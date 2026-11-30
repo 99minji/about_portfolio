@@ -3,14 +3,15 @@ import { describe, expect, it } from "vitest";
 import { getNextProject, getProjectBySlug, projects } from "./projects";
 
 describe("projects", () => {
-  it("contains the five projects in portfolio sequence", () => {
-    expect(projects).toHaveLength(5);
+  it("contains the six projects in portfolio sequence", () => {
+    expect(projects).toHaveLength(6);
     expect(projects.map(({ number, slug }) => ({ number, slug }))).toEqual([
       { number: "01", slug: "iqoocca-community" },
       { number: "02", slug: "sebasa" },
       { number: "03", slug: "iqoocca-backoffice" },
-      { number: "04", slug: "pawmi" },
-      { number: "05", slug: "reungreung" },
+      { number: "04", slug: "science-content-partner" },
+      { number: "05", slug: "pawmi" },
+      { number: "06", slug: "reungreung" },
     ]);
   });
 
@@ -75,9 +76,10 @@ describe("projects", () => {
   it("finds the next project from the data order and wraps around", () => {
     expect(getNextProject(projects[0]).slug).toBe("sebasa");
     expect(getNextProject(projects[1]).slug).toBe("iqoocca-backoffice");
-    expect(getNextProject(projects[2]).slug).toBe("pawmi");
-    expect(getNextProject(projects[3]).slug).toBe("reungreung");
-    expect(getNextProject(projects[4]).slug).toBe("iqoocca-community");
+    expect(getNextProject(projects[2]).slug).toBe("science-content-partner");
+    expect(getNextProject(projects[3]).slug).toBe("pawmi");
+    expect(getNextProject(projects[4]).slug).toBe("reungreung");
+    expect(getNextProject(projects[5]).slug).toBe("iqoocca-community");
   });
 
   it("documents the community build as its own 아이쿠카 project", () => {
@@ -93,7 +95,7 @@ describe("projects", () => {
   it("connects every 아이쿠카 project to the public company and App Store pages", () => {
     const companyProjects = projects.filter(({ company }) => company === "아이쿠카");
 
-    expect(companyProjects).toHaveLength(3);
+    expect(companyProjects).toHaveLength(4);
     for (const project of companyProjects) {
       expect(project.externalLinks).toEqual([
         { label: "아이쿠카 공식 웹사이트", href: "https://www.iqoocca.ai/" },
@@ -122,6 +124,17 @@ describe("projects", () => {
 
     expect(getProjectBySlug("pawmi")?.releaseStatus).toContain("출시 보류");
     expect(getProjectBySlug("pawmi")?.category).toBe("independent");
+  });
+
+  it("keeps the science content partner anonymous and unreleased", () => {
+    const partner = getProjectBySlug("science-content-partner");
+
+    expect(partner?.company).toBe("아이쿠카");
+    expect(partner?.category).toBe("company");
+    expect(partner?.releaseStatus).toBe("개발 중 · 미배포");
+    expect(partner?.aiWorkflow).toContain("Claude Code");
+    expect(partner?.caseStudies).toHaveLength(3);
+    expect(partner?.metrics).toBeUndefined();
   });
 
   it("does not contain fabricated or forbidden project content", () => {

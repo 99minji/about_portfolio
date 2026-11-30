@@ -12,6 +12,7 @@ describe("experiences", () => {
       { title: "커뮤니티", href: "/projects/iqoocca-community" },
       { title: "세바사 - 세상을 바꾸는 사장님", href: "/projects/sebasa" },
       { title: "백오피스 V2 이관", href: "/projects/iqoocca-backoffice" },
+      { title: "과학 콘텐츠 파트너 연동", href: "/projects/science-content-partner" },
     ]);
     expect(experiences[1].projects).toEqual([
       { title: "위사 공식 웹사이트", href: "https://www.wisa.co.kr/" },
